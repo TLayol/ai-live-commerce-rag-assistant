@@ -1,0 +1,129 @@
+{
+  "corpus_version": "1.0",
+  "created_at": "2026-11-01T08:00:00Z",
+  "author": "LiveCart RAG Engineering Team",
+  "description": "Knowledge Base chuẩn cho AI Live Commerce Order Assistant (Phiên bản 1.0)",
+  "catalog_seed_path": "data_config/seed_catalog.json",
+  "documents": [
+    {
+      "doc_id": "DOC-CAT-APPAREL",
+      "title": "Catalog chi tiết & Bảng size Áo thun basic",
+      "source": "data_config/documents/01_catalog_apparel.md",
+      "author": "LiveCart Merchandising Team",
+      "version": "1.0",
+      "access_level": "public",
+      "doc_type": "catalog",
+      "skus": ["TSHIRT-BLU-M", "TSHIRT-BLU-L", "TSHIRT-BLK-M", "TSHIRT-BLK-L", "TSHIRT-WHT-M"]
+    },
+    {
+      "doc_id": "DOC-CAT-DRINKWARE",
+      "title": "Catalog chi tiết & Thông số kỹ thuật Ly sứ 350ml",
+      "source": "data_config/documents/02_catalog_drinkware.md",
+      "author": "LiveCart Merchandising Team",
+      "version": "1.0",
+      "access_level": "public",
+      "doc_type": "catalog",
+      "skus": ["MUG-WHT-350", "MUG-BLK-350"]
+    },
+    {
+      "doc_id": "DOC-CAT-GROCERY",
+      "title": "Catalog chi tiết Cà phê rang xay 500g & Trà xanh 250g",
+      "source": "data_config/documents/03_catalog_grocery.md",
+      "author": "LiveCart F&B Specialist",
+      "version": "1.0",
+      "access_level": "public",
+      "doc_type": "catalog",
+      "skus": ["COFFEE-500G", "TEA-250G"]
+    },
+    {
+      "doc_id": "DOC-CAT-ACCESSORIES",
+      "title": "Catalog chi tiết & Thông số Túi tote basic",
+      "source": "data_config/documents/04_catalog_accessories.md",
+      "author": "LiveCart Merchandising Team",
+      "version": "1.0",
+      "access_level": "public",
+      "doc_type": "catalog",
+      "skus": ["BAG-BLK"]
+    },
+    {
+      "doc_id": "DOC-GUIDE-CARE",
+      "title": "Hướng dẫn sử dụng, pha chế và bảo quản sản phẩm",
+      "source": "data_config/documents/05_product_care_guide.md",
+      "author": "LiveCart Quality Assurance",
+      "version": "1.0",
+      "access_level": "public",
+      "doc_type": "guide",
+      "skus": ["TSHIRT-BLU-M", "TSHIRT-BLU-L", "TSHIRT-BLK-M", "TSHIRT-BLK-L", "TSHIRT-WHT-M", "MUG-WHT-350", "MUG-BLK-350", "COFFEE-500G", "TEA-250G", "BAG-BLK"]
+    },
+    {
+      "doc_id": "DOC-POL-RETURN",
+      "title": "Chính sách hủy đơn và đổi trả hàng hóa",
+      "source": "data_config/documents/06_policy_return_v1.0.md",
+      "author": "LiveCart Customer Operations",
+      "version": "1.0",
+      "access_level": "public",
+      "doc_type": "policy",
+      "skus": []
+    },
+    {
+      "doc_id": "DOC-POL-WARRANTY",
+      "title": "Chính sách bảo hành chất lượng và các trường hợp từ chối bảo hành",
+      "source": "data_config/documents/07_policy_warranty.md",
+      "author": "LiveCart Quality Assurance",
+      "version": "1.0",
+      "access_level": "public",
+      "doc_type": "policy",
+      "skus": ["TSHIRT-BLU-M", "TSHIRT-BLU-L", "TSHIRT-BLK-M", "TSHIRT-BLK-L", "TSHIRT-WHT-M", "MUG-WHT-350", "MUG-BLK-350", "COFFEE-500G", "TEA-250G", "BAG-BLK"]
+    },
+    {
+      "doc_id": "DOC-POL-SHIPPING",
+      "title": "Chính sách giao hàng, đồng kiểm và xử lý thiếu hàng/hư hỏng khi vận chuyển",
+      "source": "data_config/documents/08_policy_shipping_missing.md",
+      "author": "LiveCart Logistics Team",
+      "version": "1.0",
+      "access_level": "public",
+      "doc_type": "policy",
+      "skus": []
+    },
+    {
+      "doc_id": "DOC-FAQ-PUBLIC",
+      "title": "Câu hỏi thường gặp (FAQ) cho khách hàng Live Commerce",
+      "source": "data_config/documents/09_faq_public.md",
+      "author": "LiveCart Support Team",
+      "version": "1.0",
+      "access_level": "public",
+      "doc_type": "faq",
+      "skus": []
+    },
+    {
+      "doc_id": "DOC-SOP-STAFF-RETURN",
+      "title": "SOP Nội bộ: Quy trình nhân viên xử lý khiếu nại, thiếu hàng và đổi trả",
+      "source": "data_config/documents/10_staff_sop_returns.md",
+      "author": "LiveCart Operations Manager",
+      "version": "1.0",
+      "access_level": "staff",
+      "doc_type": "internal_sop",
+      "skus": []
+    },
+    {
+      "doc_id": "DOC-SOP-STAFF-LIVE",
+      "title": "SOP Nội bộ: Hướng dẫn hỗ trợ viên vận hành Live Commerce & Escalation",
+      "source": "data_config/documents/11_staff_sop_live_ops.md",
+      "author": "LiveCart Operations Manager",
+      "version": "1.0",
+      "access_level": "staff",
+      "doc_type": "internal_sop",
+      "skus": []
+    },
+    {
+      "doc_id": "DOC-ADM-GOVERNANCE",
+      "title": "Tài liệu Quản trị Nội bộ: Khung lương thưởng, Cấu hình ưu đãi VIP và Quản lý RAG Index",
+      "source": "data_config/documents/12_admin_governance_and_hr.md",
+      "author": "LiveCart Executive & System Admin",
+      "version": "1.0",
+      "access_level": "admin",
+      "doc_type": "admin_confidential",
+      "skus": []
+    }
+  ]
+}

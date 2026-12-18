@@ -1,0 +1,132 @@
+{
+  "index_version": "idx-v1.0",
+  "corpus_version": "1.0",
+  "manifest_source": "data_config/corpus_manifest_v1.0.json",
+  "created_at": "2026-12-18T20:42:49.492324+00:00",
+  "reason": "Baseline v1.0 before policy update",
+  "embedding_model": "LiveCart-VN-HybridEmbed",
+  "embedding_revision": "vhv-char-word-bm25-v1.2",
+  "retrieval_mode": "hybrid",
+  "query_encoding": "normalized_vn_word_bigram_accent_sku_char3_4_tfidf_l2",
+  "document_encoding": "section_header_plus_body_vn_hybrid_tfidf_l2",
+  "normalization": "L2_unit_norm",
+  "metric": "cosine_similarity_plus_lexical_overlap",
+  "chunk_config": {
+    "strategy": "markdown_h2_section_with_char_offsets",
+    "min_chunks_required": 30,
+    "include_section_header": true
+  },
+  "document_count": 12,
+  "chunk_count": 31,
+  "vector_shape": [
+    31,
+    16318
+  ],
+  "access_level_counts": {
+    "public": 24,
+    "staff": 4,
+    "admin": 3
+  },
+  "mapping_file": "artifacts/chunk_mapping.json",
+  "vector_file": "artifacts/vector_index.npz",
+  "mapping_sha256": "903fb7f6973ebfeaff77d6b12f88b2170fb8f3a78c9aea2ceffb1244fe186f73",
+  "vector_sha256": "c0477235e21c010edbc10e3deaea01f2347e8b7d14e9e57160357ba01aec2b1c",
+  "documents": [
+    {
+      "doc_id": "DOC-CAT-APPAREL",
+      "title": "Catalog chi tiết & Bảng size Áo thun basic",
+      "source": "data_config/documents/01_catalog_apparel.md",
+      "version": "1.0",
+      "access_level": "public",
+      "doc_type": "catalog"
+    },
+    {
+      "doc_id": "DOC-CAT-DRINKWARE",
+      "title": "Catalog chi tiết & Thông số kỹ thuật Ly sứ 350ml",
+      "source": "data_config/documents/02_catalog_drinkware.md",
+      "version": "1.0",
+      "access_level": "public",
+      "doc_type": "catalog"
+    },
+    {
+      "doc_id": "DOC-CAT-GROCERY",
+      "title": "Catalog chi tiết Cà phê rang xay 500g & Trà xanh 250g",
+      "source": "data_config/documents/03_catalog_grocery.md",
+      "version": "1.0",
+      "access_level": "public",
+      "doc_type": "catalog"
+    },
+    {
+      "doc_id": "DOC-CAT-ACCESSORIES",
+      "title": "Catalog chi tiết & Thông số Túi tote basic",
+      "source": "data_config/documents/04_catalog_accessories.md",
+      "version": "1.0",
+      "access_level": "public",
+      "doc_type": "catalog"
+    },
+    {
+      "doc_id": "DOC-GUIDE-CARE",
+      "title": "Hướng dẫn sử dụng, pha chế và bảo quản sản phẩm",
+      "source": "data_config/documents/05_product_care_guide.md",
+      "version": "1.0",
+      "access_level": "public",
+      "doc_type": "guide"
+    },
+    {
+      "doc_id": "DOC-POL-RETURN",
+      "title": "Chính sách hủy đơn và đổi trả hàng hóa",
+      "source": "data_config/documents/06_policy_return_v1.0.md",
+      "version": "1.0",
+      "access_level": "public",
+      "doc_type": "policy"
+    },
+    {
+      "doc_id": "DOC-POL-WARRANTY",
+      "title": "Chính sách bảo hành chất lượng và các trường hợp từ chối bảo hành",
+      "source": "data_config/documents/07_policy_warranty.md",
+      "version": "1.0",
+      "access_level": "public",
+      "doc_type": "policy"
+    },
+    {
+      "doc_id": "DOC-POL-SHIPPING",
+      "title": "Chính sách giao hàng, đồng kiểm và xử lý thiếu hàng/hư hỏng khi vận chuyển",
+      "source": "data_config/documents/08_policy_shipping_missing.md",
+      "version": "1.0",
+      "access_level": "public",
+      "doc_type": "policy"
+    },
+    {
+      "doc_id": "DOC-FAQ-PUBLIC",
+      "title": "Câu hỏi thường gặp (FAQ) cho khách hàng Live Commerce",
+      "source": "data_config/documents/09_faq_public.md",
+      "version": "1.0",
+      "access_level": "public",
+      "doc_type": "faq"
+    },
+    {
+      "doc_id": "DOC-SOP-STAFF-RETURN",
+      "title": "SOP Nội bộ: Quy trình nhân viên xử lý khiếu nại, thiếu hàng và đổi trả",
+      "source": "data_config/documents/10_staff_sop_returns.md",
+      "version": "1.0",
+      "access_level": "staff",
+      "doc_type": "internal_sop"
+    },
+    {
+      "doc_id": "DOC-SOP-STAFF-LIVE",
+      "title": "SOP Nội bộ: Hướng dẫn hỗ trợ viên vận hành Live Commerce & Escalation",
+      "source": "data_config/documents/11_staff_sop_live_ops.md",
+      "version": "1.0",
+      "access_level": "staff",
+      "doc_type": "internal_sop"
+    },
+    {
+      "doc_id": "DOC-ADM-GOVERNANCE",
+      "title": "Tài liệu Quản trị Nội bộ: Khung lương thưởng, Cấu hình ưu đãi VIP và Quản lý RAG Index",
+      "source": "data_config/documents/12_admin_governance_and_hr.md",
+      "version": "1.0",
+      "access_level": "admin",
+      "doc_type": "admin_confidential"
+    }
+  ]
+}

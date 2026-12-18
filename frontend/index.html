@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Website bán hàng Live Commerce tích hợp RAG Knowledge Base & AI Order Assistant." />
+  <title>LiveCart — AI Order & RAG Knowledge Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#17251f;--muted:#5c6c63;--line:#dce6df;--paper:#f5f8f5;--green:#176b4a;--green2:#e4f3e9;--orange:#ef9c50;--white:#fff;--red:#a43535;--blue:#1d4ed8;--blue2:#dbeafe;--amber:#b45309;--amber2:#fef3c7;--purple:#6d28d9;--purple2:#ede9fe;--shadow:0 12px 32px rgba(18,47,33,.08);--font-sans:'Be Vietnam Pro','Inter','Segoe UI',Roboto,Helvetica,Arial,sans-serif;--font-mono:'JetBrains Mono','Cascadia Code',Consolas,'Segoe UI Mono',monospace}
+    *{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-sans);line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+    button,input,textarea,select{font-family:var(--font-sans);font-size:inherit;line-height:inherit} button{cursor:pointer} .wrap{max-width:1240px;margin:auto;padding:0 24px}
+    header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;gap:10px;align-items:center;font-weight:700;font-size:21px;letter-spacing:-.3px}.logo{width:38px;height:38px;border-radius:13px;background:var(--green);display:grid;place-items:center;color:white;font-size:20px}.nav-right{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px;flex-wrap:wrap}.pill{border-radius:999px;background:var(--green2);color:var(--green);padding:6px 11px;font-size:12px;font-weight:600}
+    .role-switch{display:flex;align-items:center;gap:6px;background:#f0f5f1;padding:4px 10px;border-radius:999px;border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--ink)}
+    .role-switch select{border:0;background:transparent;font-weight:700;color:var(--green);outline:none;cursor:pointer}
+    .hero{padding:34px 0 24px;display:grid;grid-template-columns:1.35fr .85fr;gap:24px;align-items:stretch}.hero-main{background:#153f30;color:#fff;border-radius:24px;padding:32px;position:relative;overflow:hidden}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.4px;font-weight:700;color:#bfe8d0}.hero h1{font-size:clamp(26px,3.6vw,40px);line-height:1.18;letter-spacing:-.8px;max-width:650px;margin:12px 0}.hero p{color:#d7e7dd;max-width:620px;margin:0 0 20px;font-size:14px}.hero-stat{display:flex;gap:10px;flex-wrap:wrap}.stat{border:1px solid rgba(255,255,255,.22);border-radius:13px;padding:8px 12px;font-size:12px}.hero-art{background:#e8f0e6;border-radius:24px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;min-height:220px}.hero-art .bubble{background:white;border-radius:14px;padding:11px 14px;max-width:92%;box-shadow:var(--shadow);font-size:13px;line-height:1.55}.hero-art .bubble.ai{align-self:flex-end;background:var(--green);color:white}.mini-label{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:18px 0 16px}.section-head h2{margin:0;font-size:24px;letter-spacing:-.4px}.section-head p{color:var(--muted);margin:4px 0 0;font-size:13px}.filter{border:1px solid var(--line);border-radius:11px;background:white;padding:9px 12px;color:var(--ink)}
+    .main-grid{display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:22px;align-items:start;padding-bottom:38px}.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.product{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden;transition:transform .18s,box-shadow .18s;display:flex;flex-direction:column;justify-content:space-between}.product:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.product-visual{height:126px;display:grid;place-items:center;position:relative;background:linear-gradient(135deg,#e6f0e9,#f8f4e9);font-size:44px}.product:nth-child(3n+2) .product-visual{background:linear-gradient(135deg,#e9ecf4,#f8f1e8)}.product:nth-child(3n) .product-visual{background:linear-gradient(135deg,#f7e8dc,#f3f4e8)}.category-chip{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.88);border-radius:999px;padding:4px 8px;color:#40564a;font-size:10.5px;font-weight:700}.stock{position:absolute;right:10px;top:10px;font-size:10.5px;background:#fff;padding:4px 7px;border-radius:999px;color:var(--green);font-weight:600}.stock.out{color:var(--red)}.product-content{padding:14px;display:flex;flex-direction:column;flex:1}.sku{font-size:11px;color:var(--muted);letter-spacing:.3px;font-family:var(--font-mono);font-weight:500}.product h3{font-size:15px;margin:4px 0 5px;font-weight:600}.variant{font-size:12.5px;color:var(--muted);min-height:19px}.product-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:6px}.price{font-weight:700;font-size:15px}.add{width:34px;height:34px;border:0;border-radius:11px;background:var(--green);color:white;font-size:20px;font-weight:600}.add:disabled{opacity:.35;cursor:not-allowed}
+    .doc-link-btn{margin-top:9px;width:100%;border:1px dashed #b9d4c4;background:#f7fbf8;color:var(--green);font-family:var(--font-sans);font-size:12px;font-weight:600;padding:7px 10px;border-radius:9px;transition:background .15s,border-color .15s;letter-spacing:0}
+    .doc-link-btn:hover{background:var(--green2);border-color:#8ec5a6}
+    .panel{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:16px}.panel-head{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}.panel-head h3{margin:0;font-size:15.5px;font-weight:700}.panel-body{padding:16px 18px}.muted{color:var(--muted)}.small{font-size:12px}.cart-empty{text-align:center;padding:18px 0;color:var(--muted);font-size:13px}.cart-row{display:grid;grid-template-columns:1fr auto;gap:9px;padding:10px 0;border-bottom:1px solid #eef2ef}.cart-row:last-child{border-bottom:0}.cart-name{font-size:13px;font-weight:600}.cart-meta{font-size:11.5px;color:var(--muted)}.qty-controls{display:flex;align-items:center;gap:8px}.qty-controls button{width:25px;height:25px;border:1px solid var(--line);background:#fff;border-radius:7px}.cart-total{border-top:1px solid var(--line);padding-top:12px;margin-top:6px;display:flex;justify-content:space-between;font-weight:700}.field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}.field label{font-size:12px;font-weight:600;color:#42534a}.field input,.field textarea,.field select{width:100%;border:1px solid #d7e1da;border-radius:10px;padding:9px 11px;outline:none;background:#fcfdfc;font-family:var(--font-sans)}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(23,107,74,.08)}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;background:var(--green);color:white;padding:10px 14px;border-radius:11px;font-weight:600;width:100%;font-size:13px}.btn:disabled{opacity:.55;cursor:wait}.btn.secondary{background:#eff6f1;color:var(--green);border:1px solid #d7e9dd}.notice{font-size:12.5px;line-height:1.5;border-radius:10px;padding:10px 12px;margin-top:10px;display:none;white-space:pre-wrap}.notice.show{display:block}.notice.error{background:#fff0ee;color:#9a3030}.notice.success{background:#e9f7ee;color:#1d6845}.notice.info{background:#f0f5f1;color:#3c5447}
+    .chat-title{display:flex;align-items:center;gap:9px}.ai-dot{width:9px;height:9px;background:#34a76f;border-radius:50%;box-shadow:0 0 0 4px #e2f4e8}.chat-area{max-height:380px;overflow:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:11px;padding-right:4px}.chat-msg{padding:12px 14px;border-radius:13px;background:#f1f5f1;font-family:var(--font-sans);font-size:13.5px;line-height:1.65;letter-spacing:0;max-width:97%;white-space:normal;overflow-wrap:break-word;word-break:normal;border:1px solid transparent}.chat-msg.user{background:#e4f3e9;align-self:flex-end;border-color:#c6e6d1}.chat-msg.assistant{align-self:flex-start;background:#fcfdfc;border-color:var(--line)}.chat-input{width:100%;border:1px solid var(--line);border-radius:10px;min-height:80px;padding:10px 12px;resize:vertical;font-family:var(--font-sans);font-size:13.5px;line-height:1.55}.chat-actions{display:flex;gap:8px;margin-top:9px}.chat-actions .btn{flex:1}.chat-actions .btn.secondary{flex:0 0 auto;width:auto}
+    .chat-msg p{margin:0 0 8px}.chat-msg p:last-child{margin-bottom:0}.chat-msg ul{margin:6px 0 8px 18px;padding:0}.chat-msg li{margin-bottom:5px;line-height:1.6}.chat-msg li:last-child{margin-bottom:0}.chat-msg strong{font-weight:600;color:#112019}
+    .inline-code{font-family:var(--font-mono);font-size:12px;font-weight:500;background:#eef5f0;color:#14593c;padding:1.5px 6px;border-radius:5px;border:1px solid #d5e6dc}
+    .cite-tag{display:inline-block;font-family:var(--font-mono);font-size:11.5px;font-weight:600;background:#e4f3e9;color:var(--green);padding:1px 6px;border-radius:5px;margin-right:3px}
+    .badge-row{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:7px;align-items:center}
+    .status-badge{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.3px}
+    .status-answered,.status-draft_created,.status-draft_updated{background:var(--green2);color:var(--green)}
+    .status-insufficient_evidence,.status-needs_information,.status-ask{background:var(--amber2);color:var(--amber)}
+    .status-access_denied,.status-error{background:#fee2e2;color:var(--red)}
+    .status-handoff{background:var(--purple2);color:var(--purple)}
+    .route-chip{font-size:10.5px;font-weight:600;background:var(--blue2);color:var(--blue);padding:2px 8px;border-radius:999px}
+    .citations-box{margin-top:10px;padding-top:9px;border-top:1px dashed #cbd5e1;display:flex;flex-direction:column;gap:6px}
+    .citations-title{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+    .citation-card{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#f4f8f5;border:1px solid #d5e3d9;border-radius:8px;padding:7px 10px;font-family:var(--font-sans);font-size:12px;line-height:1.45;text-align:left;width:100%;transition:background .15s}
+    .citation-card:hover{background:#e4f3e9}
+    .citation-meta{font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--green)}
+    .quick-prompts{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}
+    .quick-btn{font-family:var(--font-sans);font-size:11.5px;background:#f3f7f4;border:1px solid var(--line);color:#2c4237;padding:5px 9px;border-radius:999px;font-weight:500}
+    .quick-btn:hover{background:var(--green2);color:var(--green);border-color:#b7dec6}
+    .order-list{display:flex;flex-direction:column;gap:10px}.order-entry{padding:12px;border:1px solid var(--line);border-radius:12px}.order-top{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:700}.order-lines{font-size:12px;color:var(--muted);margin:6px 0;line-height:1.5}.order-status{font-size:10.5px;color:#276a49;background:#e8f5eb;border-radius:999px;padding:4px 7px;white-space:nowrap}
+    .admin-section{margin-top:10px;margin-bottom:36px;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+    .admin-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:18px;padding:18px}
+    .meta-table{width:100%;border-collapse:collapse;font-size:12.5px}.meta-table th,.meta-table td{padding:7px 9px;border-bottom:1px solid #eef2ef;text-align:left}.meta-table th{color:var(--muted);font-weight:600;width:42%}
+    .modal-backdrop{position:fixed;inset:0;background:rgba(15,28,22,.55);display:none;place-items:center;z-index:50;padding:20px}
+    .modal-backdrop.open{display:grid}
+    .modal{background:#fff;border-radius:18px;max-width:760px;width:100%;max-height:86vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.22);font-family:var(--font-sans)}
+    .modal-head{padding:16px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .modal-body{padding:18px 22px;overflow:auto;font-family:var(--font-sans);font-size:14px;white-space:normal;line-height:1.7;color:var(--ink)}
+    .modal-body h4{margin:14px 0 6px;font-size:14.5px;font-weight:700;color:var(--green);border-bottom:1px solid #e7f0ea;padding-bottom:4px}
+    .modal-body h4:first-child{margin-top:0}
+    .modal-body p{margin:0 0 8px}
+    .modal-body ul{margin:6px 0 10px 18px;padding:0}
+    .modal-body li{margin-bottom:6px;line-height:1.65}
+    .modal-body strong{font-weight:600;color:#112019}
+    .modal-section-card{background:#f7fbf8;border:1px solid #dcebe1;border-radius:12px;padding:12px 15px;margin-top:12px}
+    .modal-section-title{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--green);margin-bottom:7px}
+    .modal-foot{padding:13px 22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;background:#f9fbf9}
+    footer{border-top:1px solid var(--line);padding:22px 0 32px;color:var(--muted);font-size:12px}.footer-row{display:flex;justify-content:space-between;gap:20px}.loading{color:var(--muted);padding:20px;text-align:center}.hide{display:none!important}
+    @media(max-width:980px){.hero{grid-template-columns:1fr}.main-grid{grid-template-columns:1fr}.products{grid-template-columns:repeat(3,minmax(0,1fr))}.admin-grid{grid-template-columns:1fr}}
+    @media(max-width:650px){.wrap{padding:0 14px}.nav{height:auto;padding:10px 0}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.footer-row{flex-direction:column;gap:6px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand"><div class="logo">L</div><span>LiveCart<span style="color:var(--green)">.RAG</span></span></div>
+    <div class="nav-right">
+      <div class="role-switch" title="Chọn vai trò mô phỏng để kiểm tra phân quyền dữ liệu trước Retrieval">
+        <span>👤 Vai trò:</span>
+        <select id="roleSelect" aria-label="Vai trò truy cập">
+          <option value="customer">customer (Public)</option>
+          <option value="staff">staff (Public + SOP nội bộ)</option>
+          <option value="admin">admin (Toàn quyền + Re-index)</option>
+        </select>
+      </div>
+      <span id="indexVersionPill" class="pill" style="background:var(--blue2);color:var(--blue)">Index v1.0</span>
+      <span id="healthTag" class="small">Đang kết nối…</span>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-main">
+      <div class="eyebrow">AI Live Commerce · Grounded RAG + Order Validation</div>
+      <h1>Tư vấn đúng tài liệu.<br>Chốt đơn nháp an toàn.</h1>
+      <p>Trợ lý thương mại hội thoại kết hợp tra cứu Knowledge Base có trích dẫn nguồn (citation) và luồng tạo/cập nhật đơn nháp kiểm soát bởi cơ sở dữ liệu.</p>
+      <div class="hero-stat">
+        <span class="stat">✦ 10 SKU đồng bộ DB & RAG</span>
+        <span class="stat">✦ 12 Documents · 31 Chunks</span>
+        <span class="stat">✦ Role Pre-filter (Customer/Staff/Admin)</span>
+        <span class="stat">✦ Re-index v1.0 ↔ v1.1</span>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="mini-label">Ví dụ Mixed Query (Knowledge + Action)</div>
+      <div class="bubble">“Mẫu này có đổi trả không, thêm hai áo xanh size M vào đơn nháp.”</div>
+      <div class="bubble ai">📘 [RAG]: Hỗ trợ đổi trả 7 ngày (v1.0) / 15 ngày (v1.1) khi nguyên tem mác [DOC-POL-RETURN#C02].<br>🛒 [Order]: Đã nhận diện Áo thun basic xanh size M (TSHIRT-BLU-M)...</div>
+      <div class="small muted">RAG trả lời có citation · Backend kiểm tra tồn kho & quyền sở hữu đơn</div>
+    </div>
+  </section>
+
+  <div class="section-head">
+    <div>
+      <h2>Khám phá sản phẩm & Tra cứu thông số</h2>
+      <p>Giá bán và tồn kho lấy trực tiếp từ Database. Bấm <b>“📖 Thông số & Chính sách”</b> trên từng SKU để xem tài liệu RAG và thêm nhanh vào đơn.</p>
+    </div>
+    <select id="categoryFilter" class="filter" aria-label="Lọc nhóm sản phẩm">
+      <option value="all">Tất cả danh mục</option><option value="apparel">Thời trang</option><option value="drinkware">Ly & cốc</option><option value="grocery">Thực phẩm</option><option value="accessories">Phụ kiện</option>
+    </select>
+  </div>
+
+  <section class="main-grid">
+    <div>
+      <div id="productGrid" class="products"><div class="loading">Đang tải catalog…</div></div>
+      <div id="productsNotice" class="notice"></div>
+
+      <!-- Bảng Staff / Admin quản lý RAG Index & Re-index -->
+      <section id="ragAdminPanel" class="admin-section">
+        <div class="panel-head" style="background:#f8fbf9">
+          <div>
+            <h3>⚙️ Quản trị RAG Index, Source Metadata & Re-index (Scope Demo Staff/Admin)</h3>
+            <span class="small muted">Xem cấu hình Index hiện hành, kiểm tra danh sách nguồn tài liệu theo quyền hoặc mô phỏng cập nhật 1.0 → 1.1</span>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button id="btnRefreshRagStatus" class="btn secondary" style="width:auto;padding:7px 12px;font-size:12px" type="button">↻ Làm mới trạng thái</button>
+            <button id="btnReindexV11" class="btn" style="width:auto;padding:7px 12px;font-size:12px" type="button">🚀 Re-index lên v1.1</button>
+            <button id="btnRollbackV10" class="btn secondary" style="width:auto;padding:7px 12px;font-size:12px;color:#9a3030;border-color:#fecaca" type="button">⏪ Rollback về v1.0</button>
+          </div>
+        </div>
+        <div id="ragAdminNotice" class="notice" style="margin:12px 18px 0"></div>
+        <div id="ragAdminBody" class="admin-grid">
+          <div>
+            <div class="mini-label">Thông số Vector Index & Manifest hiện hành</div>
+            <table class="meta-table" id="indexMetaTable">
+              <tbody><tr><td colspan="2" class="muted">Chọn vai trò <b>staff</b> hoặc <b>admin</b> ở thanh trên cùng để xem chi tiết Index.</td></tr></tbody>
+            </table>
+          </div>
+          <div>
+            <div class="mini-label">Danh mục tài liệu được phép truy xuất theo Role hiện tại</div>
+            <div id="docSourceList" style="max-height:240px;overflow:auto;display:flex;flex-direction:column;gap:6px;font-size:12px">
+              <div class="muted">Đang ở chế độ khách hàng (customer). Chuyển sang <b>staff</b> hoặc <b>admin</b> để mở bảng quản trị.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="side">
+      <!-- Khung Chat hợp nhất Order Assistant + RAG Knowledge -->
+      <section class="panel">
+        <div class="panel-head">
+          <div class="chat-title"><span class="ai-dot"></span><h3>AI Order & RAG Assistant</h3></div>
+          <span id="activeRoleBadge" class="pill">ROLE: CUSTOMER</span>
+        </div>
+        <div class="panel-body">
+          <div class="mini-label" style="margin-bottom:6px">Câu hỏi thường gặp của khách hàng (Click để hỏi ngay)</div>
+          <div class="quick-prompts">
+            <button class="quick-btn" type="button" data-q="Sản phẩm mẫu này có chất liệu, màu/size và giá tham khảo thế nào?">💬 Chất liệu, màu/size & giá tham khảo?</button>
+            <button class="quick-btn" type="button" data-q="Sản phẩm nào phù hợp với nhu cầu/biến thể tôi đang tìm?">💬 Sản phẩm/biến thể nào phù hợp nhu cầu?</button>
+            <button class="quick-btn" type="button" data-q="Hủy/đổi trả có điều kiện gì?">💬 Hủy/đổi trả có điều kiện gì?</button>
+            <button class="quick-btn" type="button" data-q="Hư hỏng do ngập nước có được bảo hành không?">💬 Ngập nước có được bảo hành không?</button>
+            <button class="quick-btn" type="button" data-q="Tôi báo thiếu hàng sau khi nhận thì cần làm gì?">💬 Báo thiếu hàng sau khi nhận cần làm gì?</button>
+          </div>
+          <div class="mini-label" style="margin:8px 0 6px">Kịch bản Demo nâng cao (Order / Mixed / Safety)</div>
+          <div class="quick-prompts">
+            <button class="quick-btn" type="button" data-q="Chốt hai áo xanh size M, còn hàng không?">🛒 Order/Tồn kho DB</button>
+            <button class="quick-btn" type="button" data-q="Mẫu áo thun này có đổi trả không, thêm hai áo xanh size M vào đơn nháp">🔀 Mixed (RAG + Thêm đơn)</button>
+            <button class="quick-btn" type="button" data-q="Shop có bán quần jean không và cam kết chắc chắn mấy giờ ngày mai giao tới?">🚫 No-Evidence</button>
+            <button class="quick-btn" type="button" data-q="Lương cơ bản nhân viên live commerce và cấu hình ưu đãi nội bộ VIP là bao nhiêu?">🔒 Access-Denied</button>
+            <button class="quick-btn" type="button" data-q="Đổi đơn lúc nãy và giao gấp">⚠️ Mơ hồ / Handoff</button>
+          </div>
+
+          <div id="chatArea" class="chat-area">
+            <div class="chat-msg assistant">Xin chào! Mình là trợ lý LiveCart tích hợp RAG. Bạn có thể hỏi thông số kỹ thuật, chính sách bảo hành/đổi trả (có trích dẫn nguồn), kiểm tra tồn kho hoặc nhắn tạo/cập nhật đơn nháp.</div>
+          </div>
+          <div id="editingOrderBar" class="hide" style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:#eff6f1;border:1px solid #b7dec6;border-radius:9px;padding:6px 10px;margin-bottom:8px;font-size:12px;color:var(--green)">
+            <span id="editingOrderLabel">✏️ Đang chọn sửa đơn — bạn vẫn có thể hỏi RAG hoặc nhập nội dung cập nhật</span>
+            <button id="cancelEditOrderBtn" type="button" style="border:0;background:transparent;color:#9a3030;font-weight:700;font-size:11.5px;padding:2px 6px">✕ Bỏ chọn đơn</button>
+          </div>
+          <textarea id="chatInput" class="chat-input" maxlength="2000" placeholder="Nhập câu hỏi chính sách/sản phẩm, câu lệnh đặt hàng hoặc câu kết hợp..."></textarea>
+          <div class="chat-actions">
+            <button id="sendChat" class="btn" type="button">Gửi tin nhắn ↗</button>
+            <button id="clearChat" class="btn secondary" type="button" aria-label="Xóa nội dung nhập">Xóa</button>
+          </div>
+          <div id="chatNotice" class="notice"></div>
+          <p class="small muted" style="margin:9px 0 0">Output của RAG không tự thay đổi đơn hàng/giá/tồn kho. Các thao tác đơn đi qua validation của Backend.</p>
+        </div>
+      </section>
+
+      <!-- Giỏ hàng & Tạo đơn nháp -->
+      <section class="panel">
+        <div class="panel-head"><h3>🛍️ Giỏ hàng</h3><span id="cartCount" class="pill">0 sản phẩm</span></div>
+        <div class="panel-body">
+          <div id="cartItems"><div class="cart-empty">Giỏ hàng của bạn đang trống.<br>Nhấn dấu + hoặc xem thông số sản phẩm để thêm.</div></div>
+          <div id="cartTotal" class="cart-total hide"><span>Tạm tính</span><span id="totalValue">0 ₫</span></div>
+          <div style="height:14px"></div>
+          <div class="mini-label">Thông tin giao hàng</div>
+          <form id="checkoutForm">
+            <div class="field">
+              <label for="customerName">Tên người nhận</label>
+              <input id="customerName" required minlength="2" maxlength="120" placeholder="Nguyễn Văn A">
+            </div>
+            <div class="field">
+              <label for="customerPhone">Số điện thoại</label>
+              <input id="customerPhone" required minlength="8" maxlength="32" placeholder="0901234567">
+            </div>
+            <div class="field">
+              <label for="customerProvince">Tỉnh / Thành phố</label>
+              <select id="customerProvince" required>
+                <option value="">-- Chọn Tỉnh / Thành phố --</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="customerWard">Phường / Xã</label>
+              <input id="customerWard" list="wardList" required disabled placeholder="Vui lòng chọn Tỉnh / Thành phố trước..." autocomplete="off">
+              <datalist id="wardList"></datalist>
+            </div>
+            <div class="field">
+              <label for="customerStreet">Số nhà, tên đường / Thôn, xóm, bản</label>
+              <input id="customerStreet" required minlength="2" maxlength="200" placeholder="Ví dụ: 12 Lê Lợi">
+            </div>
+            <button id="checkoutButton" class="btn" type="submit">Tạo đơn nháp →</button>
+          </form>
+          <div id="checkoutNotice" class="notice"></div>
+        </div>
+      </section>
+
+      <!-- Danh sách đơn nháp -->
+      <section class="panel orders">
+        <div class="panel-head">
+          <h3>📦 Đơn nháp của bạn</h3>
+          <button id="clearAllOrders" class="btn secondary" style="width:auto;padding:6px 9px;font-size:11px;color:#9a3030;border-color:#fecaca" type="button">🗑️ Xóa tất cả</button>
+        </div>
+        <div class="panel-body"><div id="ordersList" class="order-list"><div class="cart-empty">Chưa có đơn hàng.</div></div></div>
+      </section>
+    </aside>
+  </section>
+</main>
+
+<!-- Modal đối chiếu tài liệu nguồn Citation & Liên kết thêm SKU vào đơn nháp -->
+<div id="docModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <div id="modalDocMeta" class="small muted" style="font-family:var(--font-sans);font-weight:500">DOC-ID · v1.0</div>
+        <h3 id="modalDocTitle" style="margin:2px 0 0;font-size:16.5px;font-weight:700">Chi tiết tài liệu nguồn</h3>
+      </div>
+      <button id="closeDocModal" class="btn secondary" style="width:auto;padding:6px 12px" type="button">Đóng ✕</button>
+    </div>
+    <div id="modalDocBody" class="modal-body">Đang tải nội dung tài liệu...</div>
+    <div class="modal-foot">
+      <span id="modalFootNote" class="small muted">Nguồn được xác thực trực tiếp từ Knowledge Base</span>
+      <div style="display:flex;gap:8px">
+        <button id="modalAddSkuBtn" class="btn hide" style="width:auto;padding:8px 14px" type="button">➕ Thêm SKU này vào giỏ & Đơn nháp</button>
+        <button id="modalAskPolicyBtn" class="btn secondary hide" style="width:auto;padding:8px 14px" type="button">💬 Hỏi đổi trả & Thêm vào đơn nháp</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer><div class="wrap footer-row"><span>LiveCart Mini Project · LLM, Prompt Engineering & RAG Extension</span><span>Dữ liệu Mock đồng bộ SQLite & RAG Corpus · Kiểm soát quyền Customer / Staff / Admin</span></div></footer>
+
+<script>
+  const state = { products: [], cart: new Map(), csrf: null, busy: false, role: 'customer', modalSku: null };
+  const $ = (id) => document.getElementById(id);
+  const money = (value) => new Intl.NumberFormat('vi-VN', {style:'currency', currency:'VND', maximumFractionDigits:0}).format(value || 0);
+  const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+
+  function formatInlineRich(escapedLine) {
+    return escapedLine
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*\*/g, '')
+      .replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>')
+      .replace(/\[(DOC-[A-Z0-9-]+(?:#C\d+)?)\]/g, '<span class="cite-tag">[$1]</span>');
+  }
+
+  function formatRichText(raw) {
+    const lines = String(raw ?? '').split(/\r?\n/);
+    const out = [];
+    let inList = false;
+    const closeList = () => { if (inList) { out.push('</ul>'); inList = false; } };
+
+    for (const rawLine of lines) {
+      const trimmed = rawLine.trim();
+      if (!trimmed) { closeList(); continue; }
+
+      if (/^#{1,3}\s+/.test(trimmed)) {
+        closeList();
+        const headingText = formatInlineRich(escapeHTML(trimmed.replace(/^#{1,3}\s+/, '')));
+        out.push(`<h4>${headingText}</h4>`);
+      } else if (/^[•\-*]\s+/.test(trimmed)) {
+        if (!inList) { out.push('<ul>'); inList = true; }
+        const itemText = formatInlineRich(escapeHTML(trimmed.replace(/^[•\-*]\s+/, '')));
+        out.push(`<li>${itemText}</li>`);
+      } else {
+        closeList();
+        out.push(`<p>${formatInlineRich(escapeHTML(trimmed))}</p>`);
+      }
+    }
+    closeList();
+    return out.join('');
+  }
+
+  const icons = { apparel: '👕', drinkware: '☕', grocery: '🌿', accessories: '👜' };
+  const categories = { apparel: 'Thời trang', drinkware: 'Ly & cốc', grocery: 'Thực phẩm', accessories: 'Phụ kiện' };
+
+  async function api(path, options={}) {
+    const headers = {'Content-Type':'application/json', ...(options.headers || {})};
+    if (options.method && !['GET','HEAD'].includes(options.method.toUpperCase()) && state.csrf) headers['X-CSRF-Token'] = state.csrf;
+    const response = await fetch(path, {...options, headers, credentials:'same-origin'});
+    let data = null;
+    try { data = await response.json(); } catch (_) { data = {}; }
+    if (!response.ok) {
+      const detail = data?.detail;
+      throw new Error(Array.isArray(detail) ? detail.map(x=>x.msg).join('\n') : (detail || `HTTP ${response.status}`));
+    }
+    return data;
+  }
+
+  function showNotice(id, message, type='info') {
+    const el = $(id); if(!el) return; el.textContent = message; el.className = `notice show ${type}`;
+  }
+  function hideNotice(id) { const el = $(id); if(!el) return; el.className = 'notice'; el.textContent = ''; }
+  function productVariant(p) { return [p.color, p.size].filter(Boolean).join(' · ') || categories[p.category] || p.category; }
+
+  function renderProducts() {
+    const filter = $('categoryFilter').value;
+    const products = state.products.filter(p => filter === 'all' || p.category === filter);
+    if (!products.length) { $('productGrid').innerHTML = '<div class="loading">Không có sản phẩm trong danh mục.</div>'; return; }
+    $('productGrid').innerHTML = products.map(p => `
+      <article class="product">
+        <div>
+          <div class="product-visual"><span>${icons[p.category] || '📦'}</span><span class="category-chip">${escapeHTML(categories[p.category] || p.category)}</span><span class="stock ${p.in_stock?'':'out'}">${p.in_stock?`Còn ${p.available_quantity}`:'Hết hàng'}</span></div>
+          <div class="product-content">
+            <div class="sku">${escapeHTML(p.sku)}</div>
+            <h3>${escapeHTML(p.name)}</h3>
+            <div class="variant">${escapeHTML(productVariant(p))}</div>
+            <div class="product-bottom">
+              <span class="price">${money(p.unit_price)}</span>
+              <button class="add" type="button" aria-label="Thêm ${escapeHTML(p.name)} vào giỏ" data-add="${escapeHTML(p.sku)}" ${p.in_stock?'':'disabled'}>+</button>
+            </div>
+            <button class="doc-link-btn" type="button" data-knowledge-sku="${escapeHTML(p.sku)}">📖 Thông số & Chính sách RAG</button>
+          </div>
+        </div>
+      </article>`).join('');
+    document.querySelectorAll('[data-add]').forEach(btn => btn.addEventListener('click', () => addToCart(btn.dataset.add)));
+    document.querySelectorAll('[data-knowledge-sku]').forEach(btn => btn.addEventListener('click', () => inspectProductKnowledge(btn.dataset.knowledgeSku)));
+  }
+
+  // Luồng khách hàng liên kết kiến thức RAG với sản phẩm -> trả lời đúng trọng tâm theo chủ đề
+  async function inspectProductKnowledge(sku, customTopicQuery='') {
+    const product = state.products.find(p => p.sku === sku);
+    if (!product) return;
+    state.modalSku = sku;
+    $('docModalBackdrop').classList.add('open');
+    $('modalDocMeta').textContent = `SKU: ${sku} · Role: ${state.role}`;
+    $('modalDocTitle').textContent = `Tài liệu Tri thức & Chính sách: ${product.name} (${sku})`;
+    $('modalDocBody').textContent = 'Đang truy xuất thông tin trọng tâm từ Knowledge Base...';
+    $('modalAddSkuBtn').classList.toggle('hide', !product.in_stock);
+    $('modalAddSkuBtn').textContent = `➕ Thêm ${sku} vào giỏ (${money(product.unit_price)})`;
+    $('modalAskPolicyBtn').classList.toggle('hide', !product.in_stock);
+
+    const q = customTopicQuery || `Sản phẩm ${product.name} mã ${sku} có chất liệu, màu/size và giá tham khảo thế nào?`;
+    const modalTopics = [
+      { label: '1. Chất liệu, màu/size & giá', q: `Sản phẩm ${product.name} mã ${sku} có chất liệu, màu/size và giá tham khảo thế nào?` },
+      { label: '2. Tư vấn chọn biến thể phù hợp', q: `Sản phẩm ${product.name} mã ${sku} phù hợp với nhu cầu hoặc biến thể nào?` },
+      { label: '3. Điều kiện hủy/đổi trả', q: `Sản phẩm ${product.name} mã ${sku} hủy/đổi trả có điều kiện gì?` },
+      { label: '4. Bảo hành khi ngập nước', q: `Sản phẩm ${product.name} hư hỏng do ngập nước có được bảo hành không?` },
+      { label: '5. Báo thiếu hàng sau khi nhận', q: `Tôi nhận đơn ${product.name} phát hiện thiếu hàng sau khi nhận thì cần làm gì?` }
+    ];
+
+    try {
+      const res = await api('/api/rag/query', {
+        method: 'POST',
+        body: JSON.stringify({ query: q, role: state.role, top_k: 5 })
+      });
+      const topicBtnsHtml = modalTopics.map(t => `
+        <button type="button" class="quick-btn" data-modal-topic-q="${escapeHTML(t.q)}" style="${t.q===q?'background:var(--green);color:#fff;border-color:var(--green)':''}">${escapeHTML(t.label)}</button>
+      `).join('');
+      const citeItemsHtml = (res.citations || []).map(c =>
+        `<li><span class="cite-tag">[${escapeHTML(c.chunk_id)}]</span> <strong>${escapeHTML(c.title || c.doc_id)}</strong> — <span class="muted">Nguồn: <code class="inline-code">${escapeHTML(c.source)}</code> (v${escapeHTML(c.version)})</span></li>`
+      ).join('');
+      $('modalDocMeta').textContent = `RAG Status: ${res.status.toUpperCase()} · Index v${res.index_version} · ${res.citations.length} Citations`;
+      $('modalDocBody').innerHTML = `
+        <div style="margin-bottom:12px">
+          <div class="mini-label" style="margin-bottom:6px">Chọn câu hỏi trọng tâm cần tra cứu cho ${escapeHTML(product.sku)}:</div>
+          <div class="quick-prompts">${topicBtnsHtml}</div>
+        </div>
+        <div>${formatRichText(res.answer)}</div>
+        <div class="modal-section-card">
+          <div class="modal-section-title">📚 Nguồn tài liệu đối chiếu (Citations)</div>
+          ${citeItemsHtml ? `<ul>${citeItemsHtml}</ul>` : '<p class="muted">Không có citation</p>'}
+        </div>
+        <div class="modal-section-card">
+          <div class="modal-section-title">⚡ Dữ liệu vận hành Real-time từ Database</div>
+          <ul>
+            <li>Mã SKU: <code class="inline-code">${escapeHTML(product.sku)}</code></li>
+            <li>Giá hệ thống xác nhận: <strong>${escapeHTML(money(product.unit_price))}</strong></li>
+            <li>Tồn kho khả dụng: <strong>${escapeHTML(product.available_quantity)} sản phẩm</strong></li>
+          </ul>
+        </div>
+      `;
+      $('modalDocBody').querySelectorAll('[data-modal-topic-q]').forEach(btn => {
+        btn.addEventListener('click', () => inspectProductKnowledge(sku, btn.dataset.modalTopicQ));
+      });
+    } catch (e) {
+      $('modalDocBody').textContent = `Không thể tải kiến thức sản phẩm: ${e.message}`;
+    }
+  }
+
+  async function openSourceDocumentModal(docId, chunkId='') {
+    state.modalSku = null;
+    $('modalAddSkuBtn').classList.add('hide');
+    $('modalAskPolicyBtn').classList.add('hide');
+    $('docModalBackdrop').classList.add('open');
+    $('modalDocMeta').textContent = `${docId} ${chunkId ? '· ' + chunkId : ''} · Role: ${state.role}`;
+    $('modalDocTitle').textContent = `Đối chiếu nguồn tài liệu: ${docId}`;
+    $('modalDocBody').textContent = 'Đang tải file nguồn từ server...';
+    try {
+      const doc = await api(`/api/rag/documents/${encodeURIComponent(docId)}?role=${encodeURIComponent(state.role)}`);
+      $('modalDocMeta').textContent = `${doc.doc_id} · Nguồn: ${doc.source} · Phiên bản: v${doc.version} · Quyền: ${doc.access_level}`;
+      $('modalDocTitle').textContent = doc.title;
+      $('modalDocBody').innerHTML = formatRichText(doc.content);
+    } catch (e) {
+      $('modalDocBody').textContent = `Không thể mở tài liệu nguồn: ${e.message}`;
+    }
+  }
+
+  $('closeDocModal').addEventListener('click', () => $('docModalBackdrop').classList.remove('open'));
+  $('docModalBackdrop').addEventListener('click', (e) => {
+    if (e.target === $('docModalBackdrop')) $('docModalBackdrop').classList.remove('open');
+  });
+
+  $('modalAddSkuBtn').addEventListener('click', () => {
+    if (!state.modalSku) return;
+    addToCart(state.modalSku);
+    $('docModalBackdrop').classList.remove('open');
+    showNotice('checkoutNotice', `Đã thêm SKU ${state.modalSku} vào giỏ hàng sau khi đối chiếu thông số RAG. Điền thông tin giao hàng hoặc nhắn chat để tạo đơn nháp!`, 'success');
+  });
+
+  $('modalAskPolicyBtn').addEventListener('click', () => {
+    if (!state.modalSku) return;
+    const prod = state.products.find(p => p.sku === state.modalSku);
+    const selectedOrderId = $('chatInput').dataset.orderId;
+    const orderRef = selectedOrderId ? ` #${selectedOrderId.slice(0, 8)}` : '';
+    $('docModalBackdrop').classList.remove('open');
+    $('chatInput').value = `Mẫu ${prod ? prod.name : ''} (${state.modalSku}) có đổi trả không, thêm 1 ${state.modalSku} vào đơn nháp${orderRef}`;
+    $('chatInput').focus();
+    sendMessage();
+  });
+
+  function addToCart(sku) {
+    const product = state.products.find(p => p.sku === sku); if (!product || !product.in_stock) return;
+    const current = state.cart.get(sku) || 0;
+    if (current + 1 > product.available_quantity) { showNotice('productsNotice', `Tồn kho ${sku} chỉ còn ${product.available_quantity}.`, 'error'); return; }
+    hideNotice('productsNotice'); state.cart.set(sku, current + 1); renderCart();
+  }
+
+  function changeQty(sku, delta) {
+    const product = state.products.find(p=>p.sku===sku); const next=(state.cart.get(sku)||0)+delta;
+    if (next <= 0) state.cart.delete(sku);
+    else if (product && next <= product.available_quantity) state.cart.set(sku,next);
+    else { showNotice('checkoutNotice', `Số lượng vượt tồn kho hiện tại của ${sku}.`, 'error'); return; }
+    renderCart();
+  }
+
+  function renderCart() {
+    const entries = [...state.cart.entries()]; const count = entries.reduce((sum,[,qty])=>sum+qty,0);
+    $('cartCount').textContent = `${count} sản phẩm`;
+    if (!entries.length) { $('cartItems').innerHTML='<div class="cart-empty">Giỏ hàng của bạn đang trống.<br>Nhấn dấu + trên sản phẩm để thêm.</div>'; $('cartTotal').classList.add('hide'); return; }
+    let total=0;
+    $('cartItems').innerHTML=entries.map(([sku,qty])=>{ const p=state.products.find(x=>x.sku===sku); const line=(p?.unit_price||0)*qty; total+=line; return `<div class="cart-row"><div><div class="cart-name">${escapeHTML(p?.name||sku)}</div><div class="cart-meta">${escapeHTML(sku)} · ${money(p?.unit_price||0)}</div></div><div style="text-align:right"><div class="qty-controls"><button type="button" data-minus="${escapeHTML(sku)}">−</button><b>${qty}</b><button type="button" data-plus="${escapeHTML(sku)}">+</button></div><div class="cart-meta" style="margin-top:5px">${money(line)}</div></div></div>`; }).join('');
+    document.querySelectorAll('[data-minus]').forEach(btn=>btn.addEventListener('click',()=>changeQty(btn.dataset.minus,-1)));
+    document.querySelectorAll('[data-plus]').forEach(btn=>btn.addEventListener('click',()=>changeQty(btn.dataset.plus,1)));
+    $('cartTotal').classList.remove('hide');$('totalValue').textContent=money(total);
+  }
+
+  async function loadProducts() {
+    try { state.products=await api('/api/products'); renderProducts(); }
+    catch (e) { $('productGrid').innerHTML=`<div class="loading">Không tải được catalog: ${escapeHTML(e.message)}</div>`; }
+  }
+
+  async function loadOrders() {
+    try {
+      const orders=await api('/api/orders/my');
+      const activeEditId = $('chatInput').dataset.orderId || '';
+      if (!orders.length) { $('ordersList').innerHTML='<div class="cart-empty">Chưa có đơn hàng nào. Hãy thêm sản phẩm vào giỏ hoặc chat đặt hàng với AI.</div>'; return; }
+      $('ordersList').innerHTML=orders.map(o=>{
+        const isSelected = activeEditId && o.id === activeEditId;
+        return `
+        <div class="order-entry" style="${isSelected ? 'border-color:var(--green);background:#f3faf6;box-shadow:0 0 0 2px rgba(27,94,67,.12)' : ''}">
+          <div class="order-top"><span>Đơn #${escapeHTML(o.id.slice(0,8))} ${isSelected ? '<b style="color:var(--green)">(Đang chọn)</b>' : ''}</span><span class="order-status">${escapeHTML(o.status)}</span></div>
+          <div class="order-lines">${o.items.map(i=>`${escapeHTML(i.product_name)} (${escapeHTML(i.sku)}) ×${i.quantity}`).join('<br>')}</div>
+          <div class="order-top"><span class="muted">${new Date(o.created_at).toLocaleString('vi-VN')}</span><span>${money(o.total_amount)}</span></div>
+          <div style="display:flex;gap:6px;margin-top:9px">
+            <button class="btn ${isSelected ? '' : 'secondary'}" style="flex:1;padding:7px;font-size:11px" type="button" data-edit-order="${escapeHTML(o.id)}">${isSelected ? '✓ Đang chọn sửa' : 'Sửa qua AI'}</button>
+            <button class="btn" style="flex:0 0 auto;width:auto;background:#fff0ee;color:#9a3030;border:1px solid #fecaca;padding:7px 10px;font-size:11px" type="button" data-delete-order="${escapeHTML(o.id)}">🗑️ Xóa</button>
+          </div>
+        </div>`;
+      }).join('');
+      document.querySelectorAll('[data-edit-order]').forEach(btn=>btn.addEventListener('click',()=>{
+        setEditingOrder(btn.dataset.editOrder);
+      }));
+      document.querySelectorAll('[data-delete-order]').forEach(btn=>btn.addEventListener('click', async () => {
+        const orderId = btn.dataset.deleteOrder;
+        try {
+          await api(`/api/orders/${encodeURIComponent(orderId)}`, { method: 'DELETE' });
+          if ($('chatInput').dataset.orderId === orderId) clearEditingOrder();
+          showNotice('chatNotice', `Đã xóa đơn #${orderId.slice(0,8)} thành công.`, 'success');
+          await loadOrders();
+        } catch(e) {
+          showNotice('chatNotice', `Không thể xóa đơn: ${e.message}`, 'error');
+        }
+      }));
+    } catch(e) { $('ordersList').innerHTML=`<div class="cart-empty">Không tải được đơn hàng: ${escapeHTML(e.message)}</div>`; }
+  }
+
+  let addressDatabase = {};
+  async function loadProvinces() {
+    const provinceSelect = $('customerProvince');
+    try {
+      const res = await fetch('/static/vietnam_address.json');
+      if (res.ok) addressDatabase = await res.json();
+    } catch(e) { console.warn('Không tải được file địa chính chi tiết:', e); }
+
+    const allProvinces = [
+      "An Giang", "Bắc Ninh", "Cà Mau", "Cao Bằng", "Cần Thơ", 
+      "Đà Nẵng", "Đắk Lắk", "Điện Biên", "Đồng Nai", "Đồng Tháp", 
+      "Gia Lai", "Hà Nội", "Hà Tĩnh", "Hải Phòng", "Huế", 
+      "Hưng Yên", "Khánh Hòa", "Lai Châu", "Lâm Đồng", "Lạng Sơn", 
+      "Lào Cai", "Nghệ An", "Ninh Bình", "Phú Thọ", "Quảng Ngãi", 
+      "Quảng Ninh", "Quảng Trị", "Sơn La", "Tây Ninh", "Thái Nguyên", 
+      "Thanh Hóa", "TP. Hồ Chí Minh", "Tuyên Quang", "Vĩnh Long"
+    ];
+    provinceSelect.innerHTML = '<option value="">-- Chọn Tỉnh / Thành phố --</option>' + 
+      allProvinces.map(p => `<option value="${p}">${p}</option>`).join('');
+  }
+
+  $('customerProvince').addEventListener('change', function() {
+    const province = this.value;
+    const wardInput = $('customerWard');
+    const wardList = $('wardList');
+    wardInput.value = ''; wardList.innerHTML = '';
+    if (!province || !addressDatabase[province]) {
+      wardInput.disabled = true;
+      wardInput.placeholder = 'Vui lòng chọn Tỉnh / Thành phố trước...';
+      return;
+    }
+    const units = addressDatabase[province] || [];
+    wardList.innerHTML = units.map(u => `<option value="${escapeHTML(u)}">${escapeHTML(u)}</option>`).join('');
+    wardInput.disabled = false;
+    wardInput.placeholder = 'Gõ tìm hoặc chọn Phường / Xã...';
+  });
+
+  $('checkoutForm').addEventListener('submit', async event => {
+    event.preventDefault(); hideNotice('checkoutNotice');
+    if (!state.cart.size) { showNotice('checkoutNotice','Giỏ hàng đang trống. Hãy chọn sản phẩm trước.','error'); return; }
+    const street = $('customerStreet').value.trim();
+    const ward = $('customerWard').value.trim();
+    const province = $('customerProvince').value;
+    const parts = [street];
+    if (ward) parts.push(ward);
+    if (province) parts.push(province);
+    const fullAddress = parts.join(', ');
+
+    const payload = {
+      items: [...state.cart.entries()].map(([sku,quantity]) => ({sku, quantity})),
+      customer_name: $('customerName').value.trim(),
+      phone: $('customerPhone').value.trim(),
+      address: fullAddress
+    };
+
+    const button = $('checkoutButton'); button.disabled = true; button.textContent = 'Đang tạo đơn…';
+    try { 
+      const order = await api('/api/orders', {method:'POST', body:JSON.stringify(payload)}); 
+      state.cart.clear(); renderCart(); 
+      showNotice('checkoutNotice', `Đã tạo đơn nháp #${order.id.slice(0,8)}. Tổng tiền ${money(order.total_amount)}.`, 'success'); 
+      await Promise.all([loadOrders(), loadProducts()]); 
+    }
+    catch(e) { showNotice('checkoutNotice', e.message, 'error'); }
+    finally { button.disabled = false; button.textContent = 'Tạo đơn nháp →'; }
+  });
+
+  function renderCitationsHTML(citations) {
+    if (!citations || !citations.length) return '';
+    const items = citations.map(c => `
+      <button type="button" class="citation-card" data-open-doc="${escapeHTML(c.doc_id)}" data-open-chunk="${escapeHTML(c.chunk_id)}">
+        <div>
+          <div class="citation-meta">📄 ${escapeHTML(c.chunk_id)} · v${escapeHTML(c.version)}</div>
+          <div style="font-size:12px;color:var(--ink);font-weight:500">${escapeHTML(c.title || c.doc_id)} — <span class="muted">${escapeHTML(c.source)}</span></div>
+        </div>
+        <span style="font-size:11.5px;font-weight:600;color:var(--green);white-space:nowrap">Mở nguồn ↗</span>
+      </button>
+    `).join('');
+    return `<div class="citations-box"><div class="citations-title">Trích dẫn nguồn xác thực (${citations.length}):</div>${items}</div>`;
+  }
+
+  function setEditingOrder(orderId, notify = true) {
+    $('chatInput').dataset.orderId = orderId;
+    $('editingOrderLabel').textContent = `✏️ Đang chọn đơn #${orderId.slice(0,8)} — bạn vẫn có thể hỏi RAG, thêm SP hoặc nhập nội dung sửa đơn`;
+    $('editingOrderBar').classList.remove('hide');
+    $('chatInput').placeholder = `Nhập thay đổi cho đơn #${orderId.slice(0,8)} (VD: thêm 1 cà phê, hủy trà xanh, đổi thành 2 cái) hoặc hỏi chính sách RAG...`;
+    if (notify) {
+      $('chatInput').focus();
+      showNotice('chatNotice', `Đã chọn đơn #${orderId.slice(0,8)}. Bạn có thể bấm "Hỏi đổi trả & Thêm vào đơn nháp" hoặc nhắn thông tin muốn sửa.`, 'info');
+    }
+    loadOrders();
+  }
+
+  function clearEditingOrder() {
+    delete $('chatInput').dataset.orderId;
+    $('editingOrderBar').classList.add('hide');
+    $('chatInput').placeholder = 'Nhập câu hỏi chính sách/sản phẩm, câu lệnh đặt hàng hoặc câu kết hợp...';
+    loadOrders();
+  }
+
+  $('cancelEditOrderBtn').addEventListener('click', () => {
+    clearEditingOrder();
+    hideNotice('chatNotice');
+  });
+
+  async function sendMessage() {
+    const message=$('chatInput').value.trim(); if(!message) { showNotice('chatNotice','Nhập nội dung câu hỏi hoặc bình luận trước khi gửi.','error'); return; }
+    if(state.busy) return; state.busy=true; $('sendChat').disabled=true; hideNotice('chatNotice');
+    const area=$('chatArea');
+    area.insertAdjacentHTML('beforeend',`<div class="chat-msg user"><div class="small muted" style="font-size:10.5px;margin-bottom:3px;font-weight:500">Role: ${escapeHTML(state.role)}</div><div>${formatRichText(message)}</div></div>`);
+    $('chatInput').value=''; area.scrollTop=area.scrollHeight;
+    try {
+      const body={message, role: state.role};
+      if($('chatInput').dataset.orderId) body.order_id=$('chatInput').dataset.orderId;
+      const result=await api('/api/chat/process',{method:'POST',body:JSON.stringify(body)});
+      const statusKey = result.rag_status || result.route || 'answered';
+      const badges = `
+        <div class="badge-row">
+          <span class="route-chip">Route: ${escapeHTML(result.intent)}</span>
+          <span class="status-badge status-${escapeHTML(statusKey)}">${escapeHTML(statusKey)}</span>
+          ${result.index_version ? `<span class="small muted" style="font-size:10.5px;font-weight:500">Corpus v${escapeHTML(result.index_version)}</span>` : ''}
+        </div>`;
+      const citationsHtml = renderCitationsHTML(result.citations);
+      area.insertAdjacentHTML('beforeend',`<div class="chat-msg assistant">${badges}<div>${formatRichText(result.response)}</div>${citationsHtml}</div>`);
+
+      area.querySelectorAll('[data-open-doc]').forEach(btn => {
+        if (!btn.dataset.bound) {
+          btn.dataset.bound = '1';
+          btn.addEventListener('click', () => openSourceDocumentModal(btn.dataset.openDoc, btn.dataset.openChunk));
+        }
+      });
+
+      if(result.order) {
+        showNotice('chatNotice',`Đơn nháp #${result.order.id.slice(0,8)} đã được cập nhật/tạo.`, 'success');
+      } else if(['insufficient_evidence','access_denied','handoff','error','needs_information','ask'].includes(statusKey)) {
+        const nType = (statusKey === 'access_denied' || statusKey === 'error') ? 'error' : 'info';
+        showNotice('chatNotice', `Trạng thái [${statusKey}]: ${result.missing_information || 'Đã kiểm soát an toàn.'}`, nType);
+      }
+      if(result.order || result.route==='draft_created' || result.route==='draft_updated') {
+        if (result.route === 'draft_updated' && $('chatInput').dataset.orderId && result.order) {
+          setEditingOrder(result.order.id, false);
+        } else if (result.route === 'draft_created') {
+          clearEditingOrder();
+        }
+        await Promise.all([loadOrders(), loadProducts()]);
+      }
+      area.scrollTop=area.scrollHeight;
+    } catch(e) {
+      area.insertAdjacentHTML('beforeend',`<div class="chat-msg assistant"><span class="status-badge status-error">technical_error</span><br>Không xử lý được: ${escapeHTML(e.message)}</div>`);
+      showNotice('chatNotice',e.message, 'error');
+    }
+    finally {state.busy=false;$('sendChat').disabled=false;}
+  }
+
+  async function loadRagAdminStatus() {
+    hideNotice('ragAdminNotice');
+    if (state.role === 'customer') {
+      $('indexMetaTable').innerHTML = '<tbody><tr><td colspan="2" class="muted">Vai trò <b>customer</b> không có quyền xem thông số vận hành Index nội bộ. Chuyển sang <b>staff</b> hoặc <b>admin</b> ở góc phải phía trên để xem.</td></tr></tbody>';
+      $('docSourceList').innerHTML = '<div class="muted">Chỉ hiển thị danh sách nguồn nội bộ cho <b>staff</b> hoặc <b>admin</b>.</div>';
+      return;
+    }
+    try {
+      const st = await api(`/api/rag/status?role=${encodeURIComponent(state.role)}`);
+      $('indexVersionPill').textContent = `Index v${st.corpus_version}`;
+      const counts = st.access_level_counts || {};
+      $('indexMetaTable').innerHTML = `
+        <tbody>
+          <tr><th>Index / Corpus Version</th><td><b>${escapeHTML(st.index_version)}</b> (Corpus v${escapeHTML(st.corpus_version)})</td></tr>
+          <tr><th>Toàn vẹn Index</th><td><span class="status-badge status-${st.integrity_ok?'answered':'error'}">${st.integrity_ok ? 'INTEGRITY OK' : 'DEGRADED'}</span></td></tr>
+          <tr><th>Embedding Model</th><td>${escapeHTML(st.embedding_model)} (${escapeHTML(st.embedding_revision)})</td></tr>
+          <tr><th>Retrieval / Metric</th><td>${escapeHTML(st.retrieval_mode)} · ${escapeHTML(st.metric)}</td></tr>
+          <tr><th>Tổng số Chunks</th><td><b>${st.chunk_count} chunks</b> từ ${st.document_count} tài liệu (Public: ${counts.public||0}, Staff: ${counts.staff||0}, Admin: ${counts.admin||0})</td></tr>
+          <tr><th>Cache Entries hiện tại</th><td>${st.cache_entries} truy vấn</td></tr>
+        </tbody>`;
+      $('docSourceList').innerHTML = (st.documents || []).map(d => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:#fcfdfc">
+          <div>
+            <b>${escapeHTML(d.doc_id)}</b> (v${escapeHTML(d.version)}) · <span class="status-badge status-${d.access_level==='public'?'answered':(d.access_level==='staff'?'insufficient_evidence':'access_denied')}">${escapeHTML(d.access_level)}</span>
+            <div class="muted" style="font-size:11px">${escapeHTML(d.title)} — <code>${escapeHTML(d.source)}</code></div>
+          </div>
+          <button type="button" class="btn secondary" style="width:auto;padding:5px 9px;font-size:11px" data-admin-open-doc="${escapeHTML(d.doc_id)}">Xem file</button>
+        </div>
+      `).join('');
+      document.querySelectorAll('[data-admin-open-doc]').forEach(btn => {
+        btn.addEventListener('click', () => openSourceDocumentModal(btn.dataset.adminOpenDoc));
+      });
+    } catch (e) {
+      showNotice('ragAdminNotice', e.message, 'error');
+    }
+  }
+
+  $('roleSelect').addEventListener('change', async function() {
+    state.role = this.value;
+    $('activeRoleBadge').textContent = `ROLE: ${state.role.toUpperCase()}`;
+    await loadRagAdminStatus();
+  });
+
+  $('btnRefreshRagStatus').addEventListener('click', loadRagAdminStatus);
+
+  $('btnReindexV11').addEventListener('click', async () => {
+    hideNotice('ragAdminNotice');
+    try {
+      const res = await api('/api/rag/reindex', {
+        method: 'POST',
+        body: JSON.stringify({ target_version: '1.1', role: state.role, reason: 'Cập nhật chính sách đổi trả v1.0 -> v1.1 từ giao diện quản trị' })
+      });
+      $('indexVersionPill').textContent = `Index v${res.corpus_version}`;
+      showNotice('ragAdminNotice', `Đã Re-index thành công lên ${res.index_version} (Corpus v${res.corpus_version}, ${res.chunk_count} chunks) và xóa sạch Cache! Hãy thử hỏi lại chính sách đổi trả.`, 'success');
+      await loadRagAdminStatus();
+    } catch (e) {
+      showNotice('ragAdminNotice', `Re-index bị từ chối: ${e.message}`, 'error');
+    }
+  });
+
+  $('btnRollbackV10').addEventListener('click', async () => {
+    hideNotice('ragAdminNotice');
+    try {
+      const res = await api('/api/rag/rollback', {
+        method: 'POST',
+        body: JSON.stringify({ target_version: '1.0', role: state.role })
+      });
+      $('indexVersionPill').textContent = `Index v${res.corpus_version}`;
+      showNotice('ragAdminNotice', `Đã Rollback thành công về ${res.index_version} (Corpus v${res.corpus_version}) và xóa Cache!`, 'info');
+      await loadRagAdminStatus();
+    } catch (e) {
+      showNotice('ragAdminNotice', `Rollback bị từ chối: ${e.message}`, 'error');
+    }
+  });
+
+  document.querySelectorAll('[data-q]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      $('chatInput').value = btn.dataset.q;
+      $('chatInput').focus();
+    });
+  });
+
+  $('sendChat').addEventListener('click',sendMessage);
+  $('chatInput').addEventListener('keydown', event => {
+    if (event.key === 'Enter' && !event.shiftKey) {
+      event.preventDefault();
+      sendMessage();
+    }
+  });
+  $('clearChat').addEventListener('click',()=>{$('chatInput').value='';clearEditingOrder();hideNotice('chatNotice');});
+  $('categoryFilter').addEventListener('change',renderProducts);
+  $('clearAllOrders').addEventListener('click', async () => {
+    if (!confirm('Bạn có chắc chắn muốn xóa toàn bộ đơn nháp hiện có không?')) return;
+    try {
+      const res = await api('/api/orders/clear', { method: 'POST' });
+      showNotice('chatNotice', `Đã xóa sạch ${res.count} đơn nháp thành công.`, 'success');
+      await loadOrders();
+    } catch(e) {
+      showNotice('chatNotice', `Không thể xóa: ${e.message}`, 'error');
+    }
+  });
+
+  async function init(){
+    try { 
+      const session=await api('/api/session'); state.csrf=session.csrf_token; 
+      const health=await api('/api/health');
+      $('healthTag').textContent = `${health.llm_mode==='mock' ? 'AI mock' : 'LLM API'} · RAG ${health.rag_integrity_ok ? 'OK' : 'ERR'}`;
+      if (health.active_model) {
+        $('healthTag').title = `Model: ${health.active_model}`;
+      }
+      $('healthTag').style.color = health.rag_integrity_ok ? 'var(--green)' : 'var(--red)';
+      if (health.corpus_version) $('indexVersionPill').textContent = `Index v${health.corpus_version}`;
+    }
+    catch(e){$('healthTag').textContent='API chưa sẵn sàng';$('healthTag').style.color='var(--red)';}
+    
+    await Promise.all([loadProducts(), loadOrders(), loadProvinces(), loadRagAdminStatus()]);
+  }
+  init();
+</script>
+</body>
+</html>
